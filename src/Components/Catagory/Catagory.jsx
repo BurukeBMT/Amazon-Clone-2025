@@ -1,4 +1,4 @@
-import React from 'react'
+
 import {categoryInfo} from "./CatagoryFullinfo"
 
 import classes from "./catagory.module.css"
@@ -8,10 +8,10 @@ function Catagory() {
     <div>
       <section className={classes.Catagory_container}>
         {
-        categoryInfo.map((infos,i)=>
-          
-          
-           < CatagoryCard data = {infos}/>
+        categoryInfo.map((infos)=>
+
+
+           < CatagoryCard key={infos.name} data = {infos}/>
         )
         }
         </section>
