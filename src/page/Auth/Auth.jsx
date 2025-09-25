@@ -1,6 +1,6 @@
-import React, { useContext, useState } from 'react'
+import { useContext, useState } from 'react'
 import classes from "./signup.module.css"
-import Layout from '../../Components/Layout/Layout'
+//import Layout from '../../Components/Layout/Layout'
 import { Link, useNavigate,useLocation } from 'react-router-dom'
 import { auth } from '../../utility/firebase'
 import { signInWithEmailAndPassword,createUserWithEmailAndPassword } from "firebase/auth"
@@ -56,16 +56,6 @@ function Auth() {
         });
     }
   }
-
-
-
-
-
-
-
-
-
-
 
   return (
     <section className={classes.login}>

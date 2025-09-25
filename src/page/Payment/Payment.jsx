@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react'
+import { useContext, useState } from 'react'
 import Layout from '../../Components/Layout/Layout'
 import Classes from "./payment.module.css"
 import { DataContext } from '../../Components/DataProvider/DataProvider'
@@ -50,7 +50,6 @@ const handlePayment = async (e) => {
 
     console.log(paymentIntent);
 
-
     // 3. After the confirmation --> order firestore database save
     await db
       .collection("users")
@@ -74,7 +73,6 @@ const handlePayment = async (e) => {
   }
 };
 
-
   return (
     <Layout>
       <br />
@@ -95,8 +93,8 @@ const handlePayment = async (e) => {
         <div className={Classes.flex}>
           <h3>Review items and Delivary</h3>
           <div>
-            {basket?.map((item) => (
-              <ProductCard product={item} flex={true} />
+            {basket?.map((item,i) => (
+              <ProductCard product={item} flex={true} key={i}/>
             ))}
           </div>
         </div>
@@ -105,7 +103,7 @@ const handlePayment = async (e) => {
           <h3>Payment method</h3>
           <div className={Classes.payment_card_container}>
             <div className={Classes.payment_details}>
-              <form form onSubmit={handlePayment}>
+              <form onSubmit={handlePayment}>
                 {carderror && (
                   <small style={{ color: "red" }}> {carderror}</small>
                 )}
@@ -123,14 +121,13 @@ const handlePayment = async (e) => {
                   {
                     processing?(
                       <div className={Classes.loader}>
-                        <ClipLoader color='gray'size= {12}/>
+                        <ClipLoader color='gray' size={12}/>
                         <p>please wait...</p>
                       </div>
               
                     ):" Pay Now"
                   }
-                 </button>
-                
+                 </button>                
               </div>
               </form>
             </div>
