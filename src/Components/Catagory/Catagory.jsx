@@ -11,7 +11,7 @@ function Catagory() {
         categoryInfo.map((infos)=>
 
 
-           < CatagoryCard key={infos.name} data = {infos}/>
+           <CatagoryCard key={infos.name} data={infos}/>
         )
         }
         </section>
