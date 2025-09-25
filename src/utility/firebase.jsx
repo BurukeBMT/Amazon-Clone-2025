@@ -4,15 +4,13 @@ import {getAuth} from "firebase/auth"
 import "firebase/compat/firestore"
 import "firebase/compat/auth"
 
-
-// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBRt22-WXJSUlD93fRCC89WuIRil5v8JXg",
-  authDomain: "clone-70822.firebaseapp.com",
-  projectId: "clone-70822",
-  storageBucket: "clone-70822.firebasestorage.app",
-  messagingSenderId: "453536884629",
-  appId: "1:453536884629:web:b4a862fe07faaa4a70389c",
+  apiKey: "AIzaSyCoTjn4yo4ib28TU0ue4r8ZtkDfY6ZdWZg",
+  authDomain: "clone-2025-f24aa.firebaseapp.com",
+  projectId: "clone-2025-f24aa",
+  storageBucket: "clone-2025-f24aa.firebasestorage.app",
+  messagingSenderId: "221593484139",
+  appId: "1:221593484139:web:e31383efa1a98b62e06a2e"
 };
 
 // Initialize Firebase
