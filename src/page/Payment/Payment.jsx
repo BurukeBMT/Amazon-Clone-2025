@@ -42,7 +42,7 @@ const handlePayment = async (e) => {
     const clientSecret = response?.data?.clientSecret;
 
     // 2. Client side (react side confirmation)
-    const {paymentIntent} = await stripe.confirmCardPayment(clientSecret, {
+    const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
       payment_method: {
         card: elements.getElement(CardElement),
       },
@@ -50,23 +50,34 @@ const handlePayment = async (e) => {
 
     console.log(paymentIntent);
 
-    // 3. After the confirmation --> order firestore database save
-    await db
-      .collection("users")
-      .doc(user.uid)
-      .collection("orders")
-      .doc(paymentIntent.id)
-      .set({
-        basket: basket,
-        amount: paymentIntent.amount,
-        created: paymentIntent.created,
-      });
-      dispatch({
-      type : Type.EMPTY_BASKET
-      })
+    if (error) {
+      setCarderror(error.message);
+      setProcessing(false);
+      return;
+    }
 
-    setProcessing(false);
-    navigate("/orders",{state:{msg:"you have placed new order"}})
+    if (paymentIntent.status === 'succeeded') {
+      // 3. After the confirmation --> order firestore database save
+      await db
+        .collection("users")
+        .doc(user.uid)
+        .collection("orders")
+        .doc(paymentIntent.id)
+        .set({
+          basket: basket,
+          amount: paymentIntent.amount,
+          created: paymentIntent.created,
+        });
+      dispatch({
+        type: Type.EMPTY_BASKET
+      });
+
+      setProcessing(false);
+      navigate("/orders", { state: { msg: "you have placed new order" } });
+    } else {
+      setCarderror("Payment failed");
+      setProcessing(false);
+    }
   } catch (error) {
     console.log(error);
     setProcessing(false);
