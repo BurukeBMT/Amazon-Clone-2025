@@ -2,6 +2,9 @@
 
 A modern, fully functional e-commerce web application built with React, mimicking the Amazon shopping experience. This project includes user authentication, product browsing, shopping cart, payment processing, and order management. 🚀
 
+**Live Demo:** [https://amazon-bmt.netlify.app/](https://amazon-bmt.netlify.app/) 🌐  
+**Repository:** [GitHub](https://github.com/BurukeBMT/Amazon-Clone-2025.git) 📂
+
 ## 🚀 Features
 
 ### ✨ Core Functionality
@@ -44,7 +47,7 @@ A modern, fully functional e-commerce web application built with React, mimickin
 
 1. **📥 Clone the repository**:
    ```bash
-   git clone <repository-url>
+   git clone <r>
    cd amazon-clone-2025
    ```
 
@@ -111,7 +114,7 @@ src/
 - **🛍️ Browse Products**: Visit the home page to see featured products and categories.
 - **🔍 Search**: Use the search bar in the header (currently a placeholder).
 - **🛒 Add to Cart**: Click "Add to Cart" on product cards.
-- **💳 Checkout**: Go to cart and proceed to payment (requires login).
+- **💳 Checkout**: Go to cart and proceed to payment (requires login). Use test card details below.
 - **📦 View Orders**: Access order history from the header (requires login).
 
 ## 🔧 Scripts
@@ -152,12 +155,23 @@ const firebaseConfig = {
 
 - 🎓 This is a demo project using the Fake Store API for product data.
 - 💳 Payment processing uses Stripe test mode (via deployed API at https://amazon-api-0az0.onrender.com).
-- 🔥 Firebase rules should be configured for production use.
+- 🔥 Firebase rules should be configured for test use.
 - 🧹 The app includes ESLint rules for code consistency.
 
 ## 📄 License
 
 This project is for educational purposes. Feel free to use and modify as needed. 📚
+
+## 🎓 Educational Purpose
+
+This project is created for educational purposes to demonstrate a full-stack e-commerce application. 🛒
+
+### 🧪 Test Payment Details
+For testing payments, use the following Stripe test card:
+- **Card Number:** 4242 4242 4242 4242 (Visa)
+- **CVC:** Any 3 digits
+- **Expiration Date:** Any date after today (MM/YY)
+- **Postal Code:** Any valid postal code
 
 ## 🙋 Support
 
