@@ -10,26 +10,22 @@ function Orders() {
 
   const [orders, setorders] = useState([]);
   useEffect(() => {
-    if (!user) {
+    if (user) {
+      db.collection("users")
+        .doc(user.uid)
+        .collection("orders")
+        .orderBy("created", "desc")
+        .onSnapshot((snapshot) => {
+          setorders(
+            snapshot.docs.map((doc) => ({
+              id: doc.id,
+              data: doc.data(),
+            }))
+          );
+        });
+    } else {
       setorders([]);
-      return;
     }
-
-    const unsubscribe = db
-      .collection("users")
-      .doc(user.uid)
-      .collection("orders")
-      .orderBy("created", "desc")
-      .onSnapshot((snapshot) => {
-        setorders(
-          snapshot.docs.map((doc) => ({
-            id: doc.id,
-            data: doc.data(),
-          }))
-        );
-      });
-
-    return () => unsubscribe();
   }, [user]);
   return (
     <Layout>

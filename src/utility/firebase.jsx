@@ -4,6 +4,8 @@ import {getAuth} from "firebase/auth"
 import "firebase/compat/firestore"
 import "firebase/compat/auth"
 
+
+// Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyCoTjn4yo4ib28TU0ue4r8ZtkDfY6ZdWZg",
   authDomain: "clone-2025-f24aa.firebaseapp.com",

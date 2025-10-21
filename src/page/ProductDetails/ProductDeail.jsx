@@ -1,6 +1,5 @@
-import React ,{useEffect, useState}from 'react'
+import {useEffect, useState}from 'react'
 import Layout from '../../Components/Layout/Layout'
-import classes from "./productdetail.module.css"
 import axios from "axios"
 import { productUrl } from '../../API/endPoints'
 import ProductCard from "../../Components/Product/ProductCard"
@@ -23,7 +22,7 @@ function ProductDeail() {
              console.log(err);
              setisLoading(false)
            });
-       }, []);
+       }, [productId]);
   return (
   <Layout><br /><br /><br />
     {isLoading?(<Loader/>) :(

@@ -1,4 +1,3 @@
-import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Landing from "./page/Landing/Landing";
 
@@ -12,8 +11,9 @@ import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import ProtectedRoute from "./Components/ProtectRoute/ProtectedRoute";
 const stripePromise = loadStripe(
-  "pk_test_51QQLKyEpKgVXSvkkw3GJTtVzEVwgEZSgjMA0D1D0l6JG6j1TNfpFfkAI0yW4PZCU4ARTpCKMZyX4L96NpClgIzYc000C2ArKC2"
+  "pk_test_51SBAONFplWkn3P5Es3xvsWdVKCt5NprgzYsygK7dYOxwgBDZ0A9aXo1EyBAXvV4musefCtFIzPi7vtYloQ77jiK700sDrA99jP"
 );
+
 function Routering() {
   return (
     <Router>

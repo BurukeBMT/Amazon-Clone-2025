@@ -1,10 +1,11 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import { Rating } from "@mui/material";
 import CurrencyFormat from './CurrencyFormat/CurrencyFormat';
 import classes from './product.module.css'
 import {Link }from 'react-router-dom';
 import { DataContext } from '../DataProvider/DataProvider';
 import { Type } from '../../utility/actiontype';
+import PropTypes from 'prop-types';
 
 function ProductCard({product,flex,renderDesc ,renderAdd}) {
     const { image ,title, id, rating ,price,description } = product;
@@ -51,5 +52,22 @@ function ProductCard({product,flex,renderDesc ,renderAdd}) {
     </div>
   );
 }
+
+ProductCard.propTypes = {
+  product: PropTypes.shape({
+    image: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    id: PropTypes.number.isRequired,
+    rating: PropTypes.shape({
+      rate: PropTypes.number.isRequired,
+      count: PropTypes.number.isRequired,
+    }).isRequired,
+    price: PropTypes.number.isRequired,
+    description: PropTypes.string.isRequired,
+  }).isRequired,
+  flex: PropTypes.bool,
+  renderDesc: PropTypes.bool,
+  renderAdd: PropTypes.bool,
+};
 
 export default ProductCard

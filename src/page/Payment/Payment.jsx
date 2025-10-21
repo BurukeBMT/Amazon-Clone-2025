@@ -19,10 +19,11 @@ function Payment() {
    const total = basket.reduce((amount, item) => {
      return item.price * item.amount + amount;
    }, 0);
-  const [carderror,setCarderror]=useState(null); const [processing,setProcessing]=useState(false)
-   const stripe= useStripe()
-   const elements= useElements()
-   const navigate = useNavigate()
+  const [carderror,setCarderror]=useState(null); 
+  const [processing,setProcessing]=useState(false);
+  const stripe= useStripe();  
+  const elements= useElements();
+   const navigate = useNavigate();
   const handlechange = (e) => {
     setCarderror(e?.error?.message || "");
   };
@@ -42,7 +43,7 @@ const handlePayment = async (e) => {
     const clientSecret = response?.data?.clientSecret;
 
     // 2. Client side (react side confirmation)
-    const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+    const {paymentIntent} = await stripe.confirmCardPayment(clientSecret, {
       payment_method: {
         card: elements.getElement(CardElement),
       },
@@ -50,62 +51,50 @@ const handlePayment = async (e) => {
 
     console.log(paymentIntent);
 
-    if (error) {
-      setCarderror(error.message);
-      setProcessing(false);
-      return;
-    }
-
-    if (paymentIntent.status === 'succeeded') {
-      // 3. After the confirmation --> order firestore database save
-      await db
-        .collection("users")
-        .doc(user.uid)
-        .collection("orders")
-        .doc(paymentIntent.id)
-        .set({
-          basket: basket,
-          amount: paymentIntent.amount,
-          created: paymentIntent.created,
-        });
-      dispatch({
-        type: Type.EMPTY_BASKET
+    // 3. After the confirmation --> order firestore database save
+    await db
+      .collection("users")
+      .doc(user.uid)
+      .collection("orders")
+      .doc(paymentIntent.id)
+      .set({
+        basket: basket,
+        amount: paymentIntent.amount,
+        created: paymentIntent.created,
       });
+      dispatch({
+      type : Type.EMPTY_BASKET
+      })
 
-      setProcessing(false);
-      navigate("/orders", { state: { msg: "you have placed new order" } });
-    } else {
-      setCarderror("Payment failed");
-      setProcessing(false);
-    }
+    setProcessing(false);
+    navigate("/orders",{state:{msg:"you have placed new order"}})
   } catch (error) {
     console.log(error);
     setProcessing(false);
   }
 };
 
+
   return (
     <Layout>
       <br />
       <br />
-      <br/>
-      <br />
-      <div className={Classes.payment_header}>checkout({totalItem})items</div>
+      <div className={Classes.payment_header}>Checkout ({totalItem}) items</div>
       <section className={Classes.payment}>
         <div className={Classes.flex}>
-          <h3>Delivary Address</h3>
+          <h3>Delivery Address</h3>
           <div>
             <div>{user?.email}</div>
             <div>123 React Lane</div>
-            <div>Chicago,IL</div>
+            <div>Chicago, IL</div>
           </div>
         </div>
         <hr />
         <div className={Classes.flex}>
-          <h3>Review items and Delivary</h3>
+          <h3>Review items and Delivery</h3>
           <div>
-            {basket?.map((item,i) => (
-              <ProductCard product={item} flex={true} key={i}/>
+            {basket?.map((item, index) => (
+              <ProductCard key={index} product={item} flex={true} />
             ))}
           </div>
         </div>
@@ -114,7 +103,7 @@ const handlePayment = async (e) => {
           <h3>Payment method</h3>
           <div className={Classes.payment_card_container}>
             <div className={Classes.payment_details}>
-              <form onSubmit={handlePayment}>
+                <form onSubmit={handlePayment}>
                 {carderror && (
                   <small style={{ color: "red" }}> {carderror}</small>
                 )}
@@ -132,13 +121,14 @@ const handlePayment = async (e) => {
                   {
                     processing?(
                       <div className={Classes.loader}>
-                        <ClipLoader color='gray' size={12}/>
+                        <ClipLoader color='gray'size= {12}/>
                         <p>please wait...</p>
                       </div>
               
                     ):" Pay Now"
                   }
-                 </button>                
+                 </button>
+                
               </div>
               </form>
             </div>

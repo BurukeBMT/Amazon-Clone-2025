@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import Layout from '../../Components/Layout/Layout'
 
 import { DataContext } from '../../Components/DataProvider/DataProvider'
@@ -10,7 +10,7 @@ import { Type } from '../../utility/actiontype';
 import { IoIosArrowDown } from "react-icons/io";import { IoIosArrowUp } from "react-icons/io";
 
 function Cart() {
- const [{basket,user},dispatch]=useContext(DataContext);
+ const [{basket},dispatch]=useContext(DataContext);
  const total=basket.reduce((amount,item)=>{
    return item.price*item.amount+amount
  },0)
@@ -41,9 +41,9 @@ const decrement =(id)=>{
           {basket?.length == 0 ? (
             <p>opps No item in your cart</p>
           ) : (
-            basket?.map((item,i) => {
+            basket?.map((item) => {
               return (
-                <section className={classes.cart_product}>
+                <section key={item.id} className={classes.cart_product}>
                   <ProductCard
                     product={item}
                     renderDesc={true}

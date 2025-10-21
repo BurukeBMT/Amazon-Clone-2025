@@ -1,4 +1,4 @@
-import React ,{useEffect, useState}from 'react'
+import {useEffect, useState}from 'react'
 import Layout from '../../Components/Layout/Layout'
 import {useParams} from "react-router-dom"
 import classes from "./Results.module.css"
@@ -9,20 +9,20 @@ import Loader from '../../Components/Loader/Loader'
 function Results() {
    const [result, setResult] = useState([]);
    const [isLoading,setisLoading] = useState(false)
-   const { categoryName } = useParams(); 
+   const { categoryName } = useParams();
    useEffect(()=>{
     setisLoading(true)
      axios.get(`${productUrl}/products/category/${categoryName}`)
        .then((res) => {
          setResult(res.data);
          setisLoading(false);
-         
+
        })
        .catch((err) => {
          console.log(err);
          setisLoading(false);
        });
-   },[])
+   },[categoryName])
   
   return (
     <Layout>

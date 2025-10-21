@@ -1,4 +1,4 @@
-import { useState ,useEffect, useContext} from 'react'
+import {useEffect, useContext} from 'react'
 
 import './App.css'
 
@@ -8,7 +8,7 @@ import {auth} from "./utility/firebase"
 import { Type } from './utility/actiontype'
 
 function App() {
-  const [{user},dispatch]= useContext(DataContext)
+  const [,dispatch]= useContext(DataContext)
   useEffect(()=>{
 auth.onAuthStateChanged((authUser)=>{
   if(authUser){
@@ -23,7 +23,7 @@ auth.onAuthStateChanged((authUser)=>{
      });
   }
 })
-  },[])
+  },[dispatch])
 
 
   return (

@@ -8,7 +8,7 @@ export const intialState ={
 
 export const reducer =(state,action)=>{
     switch(action.type){
-        case Type.ADD_TO_BASKET:
+        case Type.ADD_TO_BASKET:{
            const existingItem = state.basket.find((item)=>item.id === action.item.id)
            if (!existingItem){
              return {
@@ -17,7 +17,7 @@ export const reducer =(state,action)=>{
              }
             }else{
                 const updatedBasket= state.basket.map((item)=>{
-                    
+
                   return  item.id === action.item.id?{...item,amount:item.amount+1}:item
                 })
                 return{
@@ -26,7 +26,8 @@ export const reducer =(state,action)=>{
                 }
 
              }
-             case Type.REMOVE_FROM_BASEKET:
+        }
+             case Type.REMOVE_FROM_BASEKET:{
                 const index = state.basket.findIndex(item=>item.id===action.id)
                 let newBasket=[...state.basket]
                 if (index>=0){
@@ -40,20 +41,21 @@ export const reducer =(state,action)=>{
                     ...state,
                     basket:newBasket
                 }
-                case Type.EMPTY_BASKET:
+             }
+                case Type.EMPTY_BASKET:{
                     return{
                         ...state,
                         basket:[]
                     }
-       
-            case Type.SET_USER:
+                }
+
+            case Type.SET_USER:{
                 return{
                 ...state,
                 user:action.user,
                 };
+            }
 
-      
-    
 
 
             default:

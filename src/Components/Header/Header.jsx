@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import { FaSearch } from "react-icons/fa";
 import { CiLocationOn } from "react-icons/ci";
 import classes from "./header.module.css"
@@ -9,7 +9,7 @@ import { DataContext } from '../DataProvider/DataProvider';
 import{auth} from "../../utility/firebase"
 LowerHeader
 const Header = () => {
-  const [{basket,user},dispatch]=useContext(DataContext)
+  const [{basket,user}]=useContext(DataContext)
   const totalItem=basket?.reduce((amount,item)=>{
     return item.amount+amount
   },0)
