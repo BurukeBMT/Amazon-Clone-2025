@@ -93,8 +93,8 @@ const handlePayment = async (e) => {
         <div className={Classes.flex}>
           <h3>Review items and Delivery</h3>
           <div>
-            {basket?.map((item, index) => (
-              <ProductCard key={index} product={item} flex={true} />
+            {basket?.map((item) => (
+              <ProductCard key={item.id} product={item} flex={true} />
             ))}
           </div>
         </div>

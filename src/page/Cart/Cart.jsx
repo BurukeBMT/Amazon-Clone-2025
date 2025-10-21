@@ -41,9 +41,9 @@ const decrement =(id)=>{
           {basket?.length == 0 ? (
             <p>opps No item in your cart</p>
           ) : (
-            basket?.map((item) => {
+            basket?.map((item, index) => {
               return (
-                <section key={item.id} className={classes.cart_product}>
+                <section key={index} className={classes.cart_product}>
                   <ProductCard
                     product={item}
                     renderDesc={true}
